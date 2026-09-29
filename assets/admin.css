@@ -1,0 +1,639 @@
+/**
+ * Saletide admin styles.
+ *
+ * Built on top of woocommerce_admin_styles rather than replacing it. Colours are
+ * taken from the WordPress admin palette so the screen belongs where it lives:
+ * #2271b1 primary, #d63638 error, #dba617 warning, #00a32a success, #f0f0f1
+ * surfaces, #c3c4c7 borders, #646970 muted text.
+ *
+ * Nothing here is loaded on the storefront.
+ */
+
+/* ---------------------------------------------------------------------
+ * Layout
+ * ------------------------------------------------------------------ */
+
+.saletide-wrap .nav-tab-wrapper {
+	margin-bottom: 1.5em;
+}
+
+.saletide-columns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-start;
+}
+
+.saletide-column--main {
+	flex: 1 1 620px;
+	min-width: 0;
+}
+
+.saletide-column--side {
+	flex: 0 1 300px;
+	min-width: 260px;
+}
+
+.saletide-panel {
+	margin-bottom: 20px;
+}
+
+.saletide-panel .hndle {
+	padding: 12px;
+	border-bottom: 1px solid #c3c4c7;
+	font-size: 14px;
+}
+
+.saletide-panel .form-table th {
+	width: 220px;
+	padding-top: 15px;
+}
+
+.saletide-wide {
+	min-width: 340px;
+	max-width: 100%;
+}
+
+.saletide-steps {
+	margin: 0 0 1em 1.4em;
+	padding: 0;
+}
+
+.saletide-steps li {
+	margin-bottom: 0.6em;
+}
+
+/* ---------------------------------------------------------------------
+ * Campaign summary strip
+ * ------------------------------------------------------------------ */
+
+.saletide-summary-bar {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #2271b1;
+	padding: 14px 16px;
+	margin-bottom: 16px;
+}
+
+.saletide-summary-bar__title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.saletide-summary-bar__title h2 {
+	margin: 0;
+	font-size: 16px;
+}
+
+.saletide-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 28px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.saletide-facts li {
+	margin: 0;
+	min-width: 120px;
+}
+
+.saletide-facts__label {
+	display: block;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #646970;
+}
+
+/* ---------------------------------------------------------------------
+ * Stat tiles
+ * ------------------------------------------------------------------ */
+
+.saletide-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 12px 0;
+}
+
+.saletide-stat {
+	flex: 1 1 130px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 3px;
+	padding: 12px;
+	text-align: center;
+}
+
+.saletide-stat--alert {
+	background: #fcf0f1;
+	border-color: #d63638;
+}
+
+.saletide-stat__value {
+	display: block;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: #1d2327;
+}
+
+.saletide-stat__label {
+	display: block;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: #646970;
+	margin-top: 2px;
+}
+
+.saletide-summary__status {
+	color: #646970;
+	margin: 0 0 8px;
+}
+
+/* ---------------------------------------------------------------------
+ * Preview table
+ * ------------------------------------------------------------------ */
+
+.saletide-preview-table .saletide-num,
+.saletide-items .saletide-num,
+.saletide-history .saletide-num {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.saletide-preview-table td {
+	vertical-align: top;
+}
+
+.saletide-row--variation td.column-primary {
+	padding-left: 26px;
+	border-left: 3px solid #dcdcde;
+}
+
+.saletide-row--excluded {
+	opacity: 0.6;
+}
+
+.saletide-row--error td {
+	background: #fcf0f1;
+}
+
+.saletide-row--skipped td {
+	background: #fcfcfc;
+}
+
+.saletide-attrs {
+	color: #646970;
+	font-size: 12px;
+	margin-top: 2px;
+}
+
+.saletide-final strong {
+	font-size: 14px;
+	color: #1d2327;
+}
+
+.saletide-raw {
+	color: #646970;
+}
+
+.saletide-on-sale {
+	color: #b26200;
+	font-weight: 600;
+}
+
+.saletide-was {
+	color: #646970;
+	text-decoration: line-through;
+	font-size: 12px;
+}
+
+.saletide-empty {
+	padding: 30px 12px !important;
+	text-align: center;
+	color: #646970;
+}
+
+.saletide-rule-source {
+	font-size: 11px;
+	color: #646970;
+	margin-top: 2px;
+}
+
+.saletide-rule-source--parent,
+.saletide-rule-source--variation {
+	color: #2271b1;
+	font-weight: 600;
+}
+
+.saletide-warn {
+	color: #b26200;
+}
+
+.saletide-error-text {
+	color: #d63638;
+}
+
+.saletide-flag {
+	color: #b26200;
+}
+
+.saletide-issue {
+	color: #d63638;
+	font-weight: 600;
+}
+
+.saletide-tag {
+	display: inline-block;
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+	border-radius: 2px;
+	font-size: 11px;
+	padding: 0 5px;
+	color: #646970;
+	vertical-align: middle;
+}
+
+/* ---------------------------------------------------------------------
+ * Status pills
+ * ------------------------------------------------------------------ */
+
+.saletide-pill {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	background: #f0f0f1;
+	color: #3c434a;
+	border: 1px solid #c3c4c7;
+	white-space: nowrap;
+}
+
+.saletide-pill--ok,
+.saletide-pill--applied,
+.saletide-pill--completed {
+	background: #edfaef;
+	border-color: #00a32a;
+	color: #00611c;
+}
+
+.saletide-pill--running,
+.saletide-pill--queued,
+.saletide-pill--building,
+.saletide-pill--scheduled,
+.saletide-pill--rolling_back,
+.saletide-pill--pending,
+.saletide-pill--claimed {
+	background: #eef4fb;
+	border-color: #2271b1;
+	color: #14477a;
+}
+
+.saletide-pill--error,
+.saletide-pill--failed,
+.saletide-pill--conflict {
+	background: #fcf0f1;
+	border-color: #d63638;
+	color: #8a2424;
+}
+
+.saletide-pill--skipped,
+.saletide-pill--excluded,
+.saletide-pill--cancelled,
+.saletide-pill--partially_failed {
+	background: #fcf9e8;
+	border-color: #dba617;
+	color: #7a5c05;
+}
+
+.saletide-pill--removed,
+.saletide-change--unchanged,
+.saletide-pill--rolled_back {
+	background: #f0f0f1;
+	border-color: #8c8f94;
+	color: #3c434a;
+}
+
+/* ---------------------------------------------------------------------
+ * Progress bars
+ * ------------------------------------------------------------------ */
+
+.saletide-progress__bar {
+	background: #f0f0f1;
+	border-radius: 9px;
+	height: 12px;
+	overflow: hidden;
+	border: 1px solid #dcdcde;
+}
+
+.saletide-progress__bar span {
+	display: block;
+	height: 100%;
+	background: #2271b1;
+	transition: width 0.4s ease;
+}
+
+.saletide-progress__text {
+	display: block;
+	font-size: 11px;
+	color: #646970;
+	margin-top: 4px;
+}
+
+/* ---------------------------------------------------------------------
+ * Apply bar
+ * ------------------------------------------------------------------ */
+
+.saletide-apply-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #00a32a;
+	padding: 18px 20px;
+	margin: 20px 0;
+}
+
+.saletide-apply-bar__text {
+	flex: 1 1 420px;
+}
+
+.saletide-apply-bar__text h3 {
+	margin: 0 0 6px;
+}
+
+.saletide-apply-bar__text p {
+	margin: 0;
+	color: #646970;
+	max-width: 70ch;
+}
+
+.saletide-apply-bar__errors:empty {
+	display: none;
+}
+
+.saletide-apply-bar__errors {
+	color: #d63638;
+	font-weight: 600;
+	margin-top: 8px !important;
+}
+
+/* ---------------------------------------------------------------------
+ * Override dialog
+ * ------------------------------------------------------------------ */
+
+.saletide-dialog {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.6);
+	z-index: 100050;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.saletide-dialog[hidden] {
+	display: none;
+}
+
+.saletide-dialog__panel {
+	background: #fff;
+	border-radius: 3px;
+	padding: 22px 24px;
+	width: 100%;
+	max-width: 480px;
+	max-height: 90vh;
+	overflow-y: auto;
+	box-shadow: 0 3px 30px rgba(0, 0, 0, 0.3);
+}
+
+.saletide-dialog__panel h2 {
+	margin-top: 0;
+}
+
+.saletide-dialog__subject {
+	color: #646970;
+	margin-top: -8px;
+}
+
+.saletide-dialog__error:empty {
+	display: none;
+}
+
+.saletide-dialog__error {
+	color: #d63638;
+	font-weight: 600;
+}
+
+.saletide-dialog__actions {
+	margin-bottom: 0;
+	padding-top: 8px;
+	border-top: 1px solid #f0f0f1;
+}
+
+/* ---------------------------------------------------------------------
+ * Blank state
+ * ------------------------------------------------------------------ */
+
+.saletide-blank-state {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 44px 20px;
+	text-align: center;
+	margin-top: 16px;
+}
+
+.saletide-blank-state p {
+	font-size: 15px;
+	color: #646970;
+	max-width: 60ch;
+	margin: 0 auto 18px;
+}
+
+/* ---------------------------------------------------------------------
+ * Detail and diagnostics
+ * ------------------------------------------------------------------ */
+
+.saletide-facts-table {
+	margin: 12px 0 24px;
+	max-width: 900px;
+}
+
+.saletide-facts-table th {
+	width: 280px;
+	text-align: left;
+	padding: 8px 10px;
+}
+
+.saletide-facts-table td {
+	padding: 8px 10px;
+}
+
+.saletide-detail-header h2 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.saletide-detail-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.saletide-checks {
+	margin: 12px 0;
+	max-width: 900px;
+}
+
+.saletide-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid #dcdcde;
+	border-left-width: 4px;
+	background: #fff;
+	margin-bottom: 6px;
+}
+
+.saletide-check strong {
+	flex: 0 0 200px;
+}
+
+.saletide-check__detail {
+	color: #646970;
+	flex: 1 1 auto;
+}
+
+.saletide-check__icon::before {
+	font-family: dashicons, sans-serif;
+	font-size: 18px;
+	line-height: 1.3;
+}
+
+.saletide-check--pass {
+	border-left-color: #00a32a;
+}
+
+.saletide-check--pass .saletide-check__icon::before {
+	content: "\f147";
+	color: #00a32a;
+}
+
+.saletide-check--warn {
+	border-left-color: #dba617;
+}
+
+.saletide-check--warn .saletide-check__icon::before {
+	content: "\f534";
+	color: #dba617;
+}
+
+.saletide-check--fail {
+	border-left-color: #d63638;
+}
+
+.saletide-check--fail .saletide-check__icon::before {
+	content: "\f335";
+	color: #d63638;
+}
+
+/* ---------------------------------------------------------------------
+ * Misc
+ * ------------------------------------------------------------------ */
+
+.saletide-bulk .saletide-override-count {
+	margin-left: 10px;
+	color: #2271b1;
+	font-weight: 600;
+}
+
+.saletide-pager {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.saletide-pager__text {
+	color: #646970;
+}
+
+.saletide-page-link.disabled {
+	pointer-events: none;
+	opacity: 0.5;
+}
+
+.saletide-search-form {
+	margin-bottom: 10px;
+}
+
+.saletide-warning-base .dashicons {
+	color: #dba617;
+	vertical-align: text-bottom;
+}
+
+/* Keep focus visible: WordPress admin depends on it and so do we. */
+.saletide-wrap :focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+
+@media screen and (max-width: 782px) {
+	.saletide-columns {
+		display: block;
+	}
+
+	.saletide-facts {
+		gap: 10px 16px;
+	}
+
+	.saletide-check {
+		flex-direction: column;
+	}
+
+	.saletide-check strong {
+		flex: 1 1 auto;
+	}
+}
+
+/* ---------------------------------------------------------------------
+ * Editing an applied campaign
+ * ------------------------------------------------------------------ */
+
+.saletide-change--new {
+	background: #edfaef;
+	border-color: #00a32a;
+	color: #00450c;
+}
+
+.saletide-change--changed {
+	background: #f0f6fc;
+	border-color: #2271b1;
+	color: #0a4b78;
+}
+
+.saletide-change--restore {
+	background: #fcf9e8;
+	border-color: #dba617;
+	color: #614200;
+}
+
+.saletide-edit-intro {
+	margin: 8px 0 0;
+	color: #50575e;
+}
