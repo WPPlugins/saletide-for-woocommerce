@@ -35,7 +35,42 @@ final class Edition {
 	/**
 	 * Where the free edition points people who want Pro.
 	 */
-	public const UPGRADE_URL = 'https://eveningdesk.cloud/saletide';
+	public const UPGRADE_URL = 'https://eveningdesk.cloud/saletide/';
+
+	/**
+	 * Free 14-day Pro trial (Freemius checkout, no card needed to start).
+	 */
+	public const TRIAL_URL = 'https://checkout.freemius.com/plugin/40120/plan/69107/?trial=free';
+
+	/**
+	 * Where a happy user can leave a review.
+	 */
+	public const REVIEW_URL = 'https://wordpress.org/support/plugin/saletide-for-woocommerce/reviews/#new-post';
+
+	/**
+	 * Pro page with campaign tags, so it is visible which screen the click came
+	 * from. The tags are in the link only; nothing is sent until it is clicked.
+	 *
+	 * @param string $placement Where the link is shown.
+	 */
+	public static function upgradeUrl( string $placement = 'plugin' ): string {
+		return add_query_arg(
+			array(
+				'utm_source'   => 'wp-plugin',
+				'utm_medium'   => 'free-edition',
+				'utm_campaign' => 'upgrade',
+				'utm_content'  => sanitize_key( $placement ),
+			),
+			self::UPGRADE_URL
+		);
+	}
+
+	/**
+	 * Link to start the free Pro trial.
+	 */
+	public static function trialUrl(): string {
+		return self::TRIAL_URL;
+	}
 
 	/**
 	 * Is this the Pro build?

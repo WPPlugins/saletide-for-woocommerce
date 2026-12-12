@@ -1,18 +1,20 @@
 === Saletide for WooCommerce ===
 Contributors: nugget11
-Tags: woocommerce, bulk edit, sale price, discount, bulk price
+Tags: woocommerce, sale price, bulk edit, bulk discount, rollback
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Bulk sale-price campaigns for WooCommerce. Preview every new price before anything changes, then roll the whole campaign back in one click.
+Put your whole WooCommerce store on sale in minutes. Preview every new price first, then undo the whole sale in one click.
 
 == Description ==
 
 Saletide puts a whole catalogue on sale without editing products one by one, and without the usual worry of a bulk edit: nothing is written until you have seen every price it will produce, and everything it writes can be undone exactly.
+
+Use it for Black Friday, seasonal sales, clearance, or any time you need "20% off everything in this category" without opening hundreds of products.
 
 **How a campaign works**
 
@@ -31,14 +33,18 @@ Saletide puts a whole catalogue on sale without editing products one by one, and
 * Existing orders are never touched. Grouped, external and subscription products are never modified.
 * Background batches are small and self-healing: a batch that dies mid-run is picked up again automatically.
 * Full audit history of every campaign, what it changed and what it skipped.
+* Compatible with High-Performance Order Storage (HPOS) and the product block editor.
+* No tracking and no external requests from the free plugin.
 
 **Multilingual and multi-currency stores**
 
 With WPML and WooCommerce Multilingual, Saletide changes original-language products only and lets WooCommerce Multilingual carry the price to translations, so nothing is discounted twice. With WCML multi-currency, it changes the base currency and leaves custom secondary-currency prices alone.
 
-**Saletide Pro**
+**Free and Pro**
 
-[Saletide Pro](https://eveningdesk.cloud/saletide) adds:
+The free plugin is complete for "X% or X off, with a preview and a rollback", with no limit on products or campaigns.
+
+[Saletide Pro](https://eveningdesk.cloud/saletide/) adds:
 
 * Scheduled sales that start and end on their own.
 * Price increases, exact prices and clearing sale prices.
@@ -49,6 +55,8 @@ With WPML and WooCommerce Multilingual, Saletide changes original-language produ
 * Edit a campaign after it has run: change its products, discount, rounding or dates, preview exactly what changes, and apply only the differences. Products taken out get back the price they had before.
 * Adjustable safety limits and history retention.
 * CSV export of any campaign.
+
+Pro has a [14-day free trial](https://checkout.freemius.com/plugin/40120/plan/69107/?trial=free) and costs 55 EUR per site per year. You can also try the plugin in your browser with the [live demo](https://eveningdesk.cloud/saletide/).
 
 == Installation ==
 
@@ -76,9 +84,21 @@ You choose per campaign: replace the existing sale price with one calculated fro
 
 No. The preview loads page by page, and applying a campaign runs in small background batches through Action Scheduler. You can close the page while it runs and follow progress on the Campaigns tab.
 
+= Does it work with variable products? =
+
+Yes. Each variation is priced and shown in the preview on its own, and the parent product's displayed price range is kept in sync.
+
+= Can I put the sale on a schedule, for example Black Friday at midnight? =
+
+Scheduled start and end dates are part of Saletide Pro. With the free version you apply the campaign when you want the sale to begin, and roll it back when it should end.
+
 = Does it work with HPOS and the product block editor? =
 
 Yes. Saletide never reads or writes order data, and it declares compatibility with both.
+
+= Does it work with WPML, WooCommerce Multilingual and multi-currency plugins? =
+
+Yes. See "Multilingual and multi-currency stores" above.
 
 = What happens to my data if I uninstall? =
 
@@ -86,7 +106,11 @@ Campaign history and rollback snapshots are kept unless you tick "Delete all Sal
 
 = Does Saletide send data anywhere? =
 
-No. The free plugin makes no external requests.
+No. The free plugin makes no external requests. The "Saletide Pro" links in the admin are ordinary links that only go anywhere if you click them.
+
+= I upgraded to Pro. Do I keep my campaigns? =
+
+Yes. Pro contains everything in the free plugin and uses the same campaigns, history and settings. When both are active, the free plugin steps aside.
 
 == Screenshots ==
 
@@ -95,7 +119,19 @@ No. The free plugin makes no external requests.
 3. A completed campaign: every item before and after, with one-click rollback.
 4. History of every campaign and rollback.
 
+== Upgrade Notice ==
+
+= 1.7.1 =
+Adds a clearer Free vs Pro comparison inside the plugin, a free-trial link, and a refreshed readme. Tested with WordPress 7.2 and WooCommerce 11.3. No database changes.
+
 == Changelog ==
+
+= 1.7.1 =
+* New: a plain "Free and Pro" comparison on the New Price Update screen, with a link to the 14-day free trial.
+* New: short, text-only hints where a Pro feature is relevant (price operations, rounding, scheduling) and a single note after a campaign finishes. None are shown in Saletide Pro and none appear outside Saletide's own screens.
+* Links to the Saletide Pro page now go straight to the page (no redirect) and carry a campaign tag; nothing is sent unless the link is clicked.
+* Tested with WordPress 7.2 and WooCommerce 11.3.
+* Updated readme: clearer description, Free vs Pro section and more answers in the FAQ.
 
 = 1.7.0 =
 * The plugin is now called Saletide for WooCommerce (formerly SalePilot). Campaigns, history and settings carry over unchanged.

@@ -11,6 +11,7 @@ namespace Saletide\Admin\Screens;
 
 use Saletide\Admin\Menu;
 use Saletide\Campaigns\ItemRepository;
+use Saletide\Admin\Upsell;
 use Saletide\Domain\Campaign;
 use Saletide\Domain\ResolvedRule;
 use Saletide\Support\Capabilities;
@@ -48,6 +49,9 @@ final class CampaignDetailScreen extends AbstractScreen {
 		// phpcs:enable
 
 		$this->renderHeader( $campaign, $backTab );
+		if ( Campaign::STATUS_COMPLETED === $campaign->status() && Campaign::KIND_CAMPAIGN === $campaign->kind() ) {
+			Upsell::afterCampaign();
+		}
 		$this->renderStats( $campaign );
 		$this->renderFilters( $campaign, $backTab, $status );
 

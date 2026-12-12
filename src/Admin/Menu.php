@@ -58,6 +58,7 @@ final class Menu {
 		add_action( 'admin_menu', array( $this, 'addMenu' ) );
 		add_action( 'admin_init', array( $this, 'handleActions' ) );
 		add_filter( 'plugin_action_links_' . SALETIDE_BASENAME, array( $this, 'actionLinks' ) );
+		add_filter( 'plugin_row_meta', array( $this, 'rowMeta' ), 10, 2 );
 	}
 
 	/**
@@ -89,6 +90,23 @@ final class Menu {
 		);
 
 		return $links;
+	}
+
+	/**
+	 * Add a single, plain "Pro" link to this plugin's row on the Plugins screen.
+	 *
+	 * @param array<int|string,string> $meta Row meta links.
+	 * @param string                   $file Plugin basename.
+	 * @return array<int|string,string>
+	 */
+	public function rowMeta( array $meta, string $file ): array {
+		if ( SALETIDE_BASENAME !== $file || ! Upsell::enabled() ) {
+			return $meta;
+		}
+
+		$meta[] = '<a href="' . esc_url( \Saletide\Edition::upgradeUrl( 'plugins-row' ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Saletide Pro', 'saletide-for-woocommerce' ) . '</a>';
+
+		return $meta;
 	}
 
 	/**

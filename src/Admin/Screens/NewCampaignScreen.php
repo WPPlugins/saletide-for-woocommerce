@@ -11,6 +11,7 @@ namespace Saletide\Admin\Screens;
 
 use Saletide\Admin\Menu;
 use Saletide\Admin\Notices;
+use Saletide\Admin\Upsell;
 use Saletide\Domain\Campaign;
 use Saletide\Domain\CampaignConfig;
 use Saletide\Domain\Filters;
@@ -327,6 +328,13 @@ final class NewCampaignScreen extends AbstractScreen {
 								);
 								?>
 							</p>
+							<?php
+							Upsell::hint(
+								'new-operation',
+								__( 'Need to raise prices, set exact prices or clear sale prices?', 'saletide-for-woocommerce' ),
+								__( 'Those are in Saletide Pro.', 'saletide-for-woocommerce' )
+							);
+							?>
 						</td>
 					</tr>
 					<tr>
@@ -371,6 +379,13 @@ final class NewCampaignScreen extends AbstractScreen {
 									</option>
 								<?php endforeach; ?>
 							</select>
+							<?php
+							Upsell::hint(
+								'new-rounding',
+								__( 'Endings such as .95, .90 or .49, and rounding up or down:', 'saletide-for-woocommerce' ),
+								__( 'Saletide Pro.', 'saletide-for-woocommerce' )
+							);
+							?>
 						</td>
 					</tr>
 				</table>
@@ -400,17 +415,30 @@ final class NewCampaignScreen extends AbstractScreen {
 				</p>
 			</div>
 		</div>
+		<?php if ( Upsell::enabled() ) : ?>
 		<div class="postbox saletide-panel">
-			<h2 class="hndle"><span><?php esc_html_e( 'Saletide Pro', 'saletide-for-woocommerce' ); ?></span></h2>
+			<h2 class="hndle"><span><?php esc_html_e( 'Free and Pro', 'saletide-for-woocommerce' ); ?></span></h2>
 			<div class="inside">
-				<p><?php esc_html_e( 'Schedule sales to start and end on their own, raise prices or set exact ones, give individual products and variations their own discount, use every rounding rule, filter by stock, price, SKU and sale status, and export any campaign to CSV.', 'saletide-for-woocommerce' ); ?></p>
+				<p><?php esc_html_e( 'This free version does everything above, with no limits on products or campaigns. Saletide Pro adds:', 'saletide-for-woocommerce' ); ?></p>
+				<ul class="ul-disc">
+					<li><?php esc_html_e( 'Sales that start and end on their own', 'saletide-for-woocommerce' ); ?></li>
+					<li><?php esc_html_e( 'Price increases, exact prices, clear sale prices', 'saletide-for-woocommerce' ); ?></li>
+					<li><?php esc_html_e( 'Own discount for single products and variations', 'saletide-for-woocommerce' ); ?></li>
+					<li><?php esc_html_e( 'Every rounding rule (.95, .90, .49 and more)', 'saletide-for-woocommerce' ); ?></li>
+					<li><?php esc_html_e( 'Filters by stock, price range, SKU and sale status', 'saletide-for-woocommerce' ); ?></li>
+					<li><?php esc_html_e( 'Edit a campaign after it has run; CSV export', 'saletide-for-woocommerce' ); ?></li>
+				</ul>
 				<p>
-					<a href="<?php echo esc_url( Edition::UPGRADE_URL ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php esc_html_e( 'See Saletide Pro', 'saletide-for-woocommerce' ); ?>
+					<a class="button" href="<?php echo esc_url( Edition::upgradeUrl( 'new-sidebar' ) ); ?>" target="_blank" rel="noopener noreferrer">
+						<?php esc_html_e( 'Compare Free and Pro', 'saletide-for-woocommerce' ); ?>
+					</a>
+					<a href="<?php echo esc_url( Edition::trialUrl() ); ?>" target="_blank" rel="noopener noreferrer">
+						<?php esc_html_e( 'Try Pro free for 14 days', 'saletide-for-woocommerce' ); ?>
 					</a>
 				</p>
 			</div>
 		</div>
+		<?php endif; ?>
 		<?php
 	}
 

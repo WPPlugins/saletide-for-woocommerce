@@ -2,35 +2,35 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Saletide for WooCommerce 1.7.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/saletide-for-woocommerce\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-29T04:18:12+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-12T00:24:25+00:00\n"
+"Project-Id-Version: Saletide for WooCommerce 1.7.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/saletide-for-woocommerce\n"
 "X-Domain: saletide-for-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: saletide-for-woocommerce.php
+#: saletide-for-woocommerce.php:3
 msgid "Saletide for WooCommerce"
 msgstr ""
 
 #. Description of the plugin
-#: saletide-for-woocommerce.php
+#: saletide-for-woocommerce.php:4
 msgid "Bulk sale-price campaigns for WooCommerce: preview every price before committing, .99 rounding, background batch processing, full audit history and one-click rollback. WPML/WCML aware."
 msgstr ""
 
 #. Author of the plugin
-#: saletide-for-woocommerce.php
+#: saletide-for-woocommerce.php:9
 msgid "eveningDesk"
 msgstr ""
 
 #. Author URI of the plugin
-#: saletide-for-woocommerce.php
+#: saletide-for-woocommerce.php:10
 msgid "https://eveningdesk.cloud/"
 msgstr ""
 
@@ -76,7 +76,7 @@ msgid "Queueing…"
 msgstr ""
 
 #: src/Admin/Assets.php:153
-#: src/Admin/Screens/PreviewScreen.php:175
+#: src/Admin/Screens/PreviewScreen.php:176
 msgid "Calculating totals…"
 msgstr ""
 
@@ -97,7 +97,7 @@ msgid "ID %1$d"
 msgstr ""
 
 #: src/Admin/Assets.php:159
-#: src/Admin/Screens/CampaignDetailScreen.php:337
+#: src/Admin/Screens/CampaignDetailScreen.php:341
 msgid "sale cleared"
 msgstr ""
 
@@ -117,53 +117,58 @@ msgstr ""
 msgid "%1$d override(s) active"
 msgstr ""
 
-#: src/Admin/Menu.php:69
 #: src/Admin/Menu.php:70
-#: src/Admin/Menu.php:151
+#: src/Admin/Menu.php:71
+#: src/Admin/Menu.php:169
 msgid "Saletide"
 msgstr ""
 
-#: src/Admin/Menu.php:88
+#: src/Admin/Menu.php:89
 msgid "Price campaigns"
 msgstr ""
 
-#: src/Admin/Menu.php:111
+#: src/Admin/Menu.php:107
+#: src/Admin/Upsell.php:73
+msgid "Saletide Pro"
+msgstr ""
+
+#: src/Admin/Menu.php:129
 msgid "New Price Update"
 msgstr ""
 
-#: src/Admin/Menu.php:112
+#: src/Admin/Menu.php:130
 msgid "Preview"
 msgstr ""
 
-#: src/Admin/Menu.php:113
+#: src/Admin/Menu.php:131
 msgid "Campaigns"
 msgstr ""
 
-#: src/Admin/Menu.php:114
+#: src/Admin/Menu.php:132
 msgid "History & Rollback"
 msgstr ""
 
-#: src/Admin/Menu.php:115
+#: src/Admin/Menu.php:133
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Menu.php:116
+#: src/Admin/Menu.php:134
 msgid "Diagnostics"
 msgstr ""
 
-#: src/Admin/Menu.php:229
+#: src/Admin/Menu.php:247
 #: src/Http/AjaxController.php:94
 #: src/Support/Capabilities.php:69
 msgid "You do not have permission to manage price campaigns."
 msgstr ""
 
-#: src/Admin/Menu.php:230
+#: src/Admin/Menu.php:248
 #: src/Support/Capabilities.php:70
 msgid "Permission denied"
 msgstr ""
 
-#: src/Admin/Menu.php:263
-#: src/Admin/Screens/CampaignDetailScreen.php:41
+#: src/Admin/Menu.php:281
+#: src/Admin/Screens/CampaignDetailScreen.php:42
 #: src/Campaigns/ApplyService.php:122
 #: src/Campaigns/ApplyService.php:828
 #: src/Campaigns/ApplyService.php:876
@@ -172,11 +177,11 @@ msgstr ""
 msgid "Campaign not found."
 msgstr ""
 
-#: src/Admin/Menu.php:270
+#: src/Admin/Menu.php:288
 msgid "This campaign is still running and cannot be deleted."
 msgstr ""
 
-#: src/Admin/Menu.php:276
+#: src/Admin/Menu.php:294
 msgid "Campaign deleted, along with its rollback snapshot."
 msgstr ""
 
@@ -194,232 +199,232 @@ msgstr ""
 msgid "Saletide:"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:41
+#: src/Admin/Screens/CampaignDetailScreen.php:42
 msgid "Back"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:57
+#: src/Admin/Screens/CampaignDetailScreen.php:61
 msgid "No items recorded for this filter."
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:97
+#: src/Admin/Screens/CampaignDetailScreen.php:101
 msgid "Back to list"
 msgstr ""
 
 #. translators: %s: link to the campaign that was edited.
-#: src/Admin/Screens/CampaignDetailScreen.php:109
+#: src/Admin/Screens/CampaignDetailScreen.php:113
 #, php-format
 msgid "A change to %s."
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:110
+#: src/Admin/Screens/CampaignDetailScreen.php:114
 msgid "the campaign it edited"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:121
+#: src/Admin/Screens/CampaignDetailScreen.php:125
 msgid "Roll back this campaign"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:128
+#: src/Admin/Screens/CampaignDetailScreen.php:132
 msgid "Retry failed items"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:135
+#: src/Admin/Screens/CampaignDetailScreen.php:139
 msgid "Cancel remaining work"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:141
+#: src/Admin/Screens/CampaignDetailScreen.php:145
 msgid "Delete this campaign and its rollback snapshot? This cannot be undone."
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:142
+#: src/Admin/Screens/CampaignDetailScreen.php:146
 msgid "Delete"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:160
+#: src/Admin/Screens/CampaignDetailScreen.php:164
 #: src/Admin/Screens/HistoryScreen.php:59
-#: src/Admin/Screens/NewCampaignScreen.php:309
+#: src/Admin/Screens/NewCampaignScreen.php:310
 msgid "Operation"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:161
-#: src/Admin/Screens/PreviewScreen.php:127
+#: src/Admin/Screens/CampaignDetailScreen.php:165
+#: src/Admin/Screens/PreviewScreen.php:128
 msgid "Writes to"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:162
-#: src/Admin/Screens/PreviewScreen.php:135
+#: src/Admin/Screens/CampaignDetailScreen.php:166
+#: src/Admin/Screens/PreviewScreen.php:136
 msgid "Rounding"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:163
-#: src/Admin/Screens/PreviewScreen.php:139
+#: src/Admin/Screens/CampaignDetailScreen.php:167
+#: src/Admin/Screens/PreviewScreen.php:140
 msgid "Targeting"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:164
+#: src/Admin/Screens/CampaignDetailScreen.php:168
 #: src/Admin/Screens/HistoryScreen.php:60
 msgid "Created"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:165
+#: src/Admin/Screens/CampaignDetailScreen.php:169
 msgid "Created by"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:165
+#: src/Admin/Screens/CampaignDetailScreen.php:169
 #: src/Admin/Screens/HistoryScreen.php:137
 msgid "Unknown"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:166
+#: src/Admin/Screens/CampaignDetailScreen.php:170
 msgid "Sale starts"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:166
+#: src/Admin/Screens/CampaignDetailScreen.php:170
 #: src/Admin/Screens/CampaignsScreen.php:121
 msgid "Immediately"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:167
+#: src/Admin/Screens/CampaignDetailScreen.php:171
 msgid "Sale ends"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:167
+#: src/Admin/Screens/CampaignDetailScreen.php:171
 msgid "No end date"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:168
+#: src/Admin/Screens/CampaignDetailScreen.php:172
 #: src/Domain/Campaign.php:317
 msgid "Completed"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:169
-#: src/Admin/Screens/CampaignDetailScreen.php:216
-#: src/Admin/Screens/CampaignDetailScreen.php:380
+#: src/Admin/Screens/CampaignDetailScreen.php:173
+#: src/Admin/Screens/CampaignDetailScreen.php:220
+#: src/Admin/Screens/CampaignDetailScreen.php:384
 #: src/Domain/Campaign.php:322
 msgid "Rolled back"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:175
+#: src/Admin/Screens/CampaignDetailScreen.php:179
 msgid "Total items"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:176
+#: src/Admin/Screens/CampaignDetailScreen.php:180
 #: src/Admin/Screens/CampaignsScreen.php:156
 #: src/Admin/Screens/HistoryScreen.php:62
 msgid "Changed"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:177
-#: src/Admin/Screens/CampaignDetailScreen.php:217
-#: src/Admin/Screens/CampaignDetailScreen.php:376
-#: src/Admin/Screens/PreviewScreen.php:193
+#: src/Admin/Screens/CampaignDetailScreen.php:181
+#: src/Admin/Screens/CampaignDetailScreen.php:221
+#: src/Admin/Screens/CampaignDetailScreen.php:380
+#: src/Admin/Screens/PreviewScreen.php:194
 msgid "Skipped"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:178
-#: src/Admin/Screens/CampaignDetailScreen.php:219
-#: src/Admin/Screens/CampaignDetailScreen.php:378
+#: src/Admin/Screens/CampaignDetailScreen.php:182
+#: src/Admin/Screens/CampaignDetailScreen.php:223
+#: src/Admin/Screens/CampaignDetailScreen.php:382
 #: src/Admin/Screens/DiagnosticsScreen.php:114
 #: src/Domain/Campaign.php:319
 msgid "Failed"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:179
-#: src/Admin/Screens/CampaignDetailScreen.php:220
+#: src/Admin/Screens/CampaignDetailScreen.php:183
+#: src/Admin/Screens/CampaignDetailScreen.php:224
 msgid "Conflicts"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:214
+#: src/Admin/Screens/CampaignDetailScreen.php:218
 msgid "All"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:215
-#: src/Admin/Screens/CampaignDetailScreen.php:375
+#: src/Admin/Screens/CampaignDetailScreen.php:219
+#: src/Admin/Screens/CampaignDetailScreen.php:379
 msgid "Applied"
-msgstr ""
-
-#: src/Admin/Screens/CampaignDetailScreen.php:218
-#: src/Admin/Screens/CampaignDetailScreen.php:377
-#: src/Admin/Screens/PreviewScreen.php:194
-msgid "Excluded"
-msgstr ""
-
-#: src/Admin/Screens/CampaignDetailScreen.php:221
-#: src/Admin/Screens/CampaignDetailScreen.php:373
-#: src/Admin/Screens/DiagnosticsScreen.php:111
-msgid "Pending"
 msgstr ""
 
 #: src/Admin/Screens/CampaignDetailScreen.php:222
 #: src/Admin/Screens/CampaignDetailScreen.php:381
+#: src/Admin/Screens/PreviewScreen.php:195
+msgid "Excluded"
+msgstr ""
+
+#: src/Admin/Screens/CampaignDetailScreen.php:225
+#: src/Admin/Screens/CampaignDetailScreen.php:377
+#: src/Admin/Screens/DiagnosticsScreen.php:111
+msgid "Pending"
+msgstr ""
+
+#: src/Admin/Screens/CampaignDetailScreen.php:226
+#: src/Admin/Screens/CampaignDetailScreen.php:385
 msgid "Removed"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:268
+#: src/Admin/Screens/CampaignDetailScreen.php:272
 msgid "Item"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:269
-#: src/Admin/Screens/PreviewScreen.php:263
+#: src/Admin/Screens/CampaignDetailScreen.php:273
+#: src/Admin/Screens/PreviewScreen.php:264
 msgid "SKU"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:270
+#: src/Admin/Screens/CampaignDetailScreen.php:274
 msgid "Before"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:271
+#: src/Admin/Screens/CampaignDetailScreen.php:275
 msgid "After"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:272
-#: src/Admin/Screens/PreviewScreen.php:268
+#: src/Admin/Screens/CampaignDetailScreen.php:276
+#: src/Admin/Screens/PreviewScreen.php:269
 msgid "Effective"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:273
+#: src/Admin/Screens/CampaignDetailScreen.php:277
 msgid "Rule from"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:274
+#: src/Admin/Screens/CampaignDetailScreen.php:278
 #: src/Admin/Screens/CampaignsScreen.php:57
 #: src/Admin/Screens/CampaignsScreen.php:155
 #: src/Admin/Screens/HistoryScreen.php:64
-#: src/Admin/Screens/PreviewScreen.php:270
+#: src/Admin/Screens/PreviewScreen.php:271
 msgid "Status"
 msgstr ""
 
 #. translators: %d: product or variation ID.
-#: src/Admin/Screens/CampaignDetailScreen.php:290
+#: src/Admin/Screens/CampaignDetailScreen.php:294
 #, php-format
 msgid "ID %d"
 msgstr ""
 
 #. translators: %d: parent product ID.
-#: src/Admin/Screens/CampaignDetailScreen.php:301
+#: src/Admin/Screens/CampaignDetailScreen.php:305
 #, php-format
 msgid "parent %d"
 msgstr ""
 
 #. translators: %d: number of translations.
-#: src/Admin/Screens/CampaignDetailScreen.php:316
+#: src/Admin/Screens/CampaignDetailScreen.php:320
 #, php-format
 msgid "%d translation"
 msgid_plural "%d translations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:333
+#: src/Admin/Screens/CampaignDetailScreen.php:337
 msgid "price restored"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:374
+#: src/Admin/Screens/CampaignDetailScreen.php:378
 #: src/Admin/Screens/DiagnosticsScreen.php:112
 msgid "In progress"
 msgstr ""
 
-#: src/Admin/Screens/CampaignDetailScreen.php:379
+#: src/Admin/Screens/CampaignDetailScreen.php:383
 msgid "Conflict"
 msgstr ""
 
@@ -429,7 +434,7 @@ msgstr ""
 
 #: src/Admin/Screens/CampaignsScreen.php:47
 #: src/Admin/Screens/HistoryScreen.php:51
-#: src/Admin/Screens/PreviewScreen.php:49
+#: src/Admin/Screens/PreviewScreen.php:50
 msgid "New price update"
 msgstr ""
 
@@ -468,7 +473,7 @@ msgid "View"
 msgstr ""
 
 #: src/Admin/Screens/CampaignsScreen.php:127
-#: src/Admin/Screens/PreviewScreen.php:360
+#: src/Admin/Screens/PreviewScreen.php:370
 msgid "Cancel"
 msgstr ""
 
@@ -658,454 +663,505 @@ msgid "Continue"
 msgstr ""
 
 #. translators: %s: campaign name.
-#: src/Admin/Screens/NewCampaignScreen.php:50
+#: src/Admin/Screens/NewCampaignScreen.php:51
 #, php-format
 msgid "Editing \"%s\"."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:54
+#: src/Admin/Screens/NewCampaignScreen.php:55
 msgid "Change anything below. The next screen shows what changes for each product, and nothing is written until you apply."
 msgstr ""
 
 #. translators: %s: default language code.
-#: src/Admin/Screens/NewCampaignScreen.php:69
+#: src/Admin/Screens/NewCampaignScreen.php:70
 #, php-format
 msgid "WPML is active. Saletide targets original-language products only (default language: %s) and lets WooCommerce Multilingual synchronise the price to translations, so nothing is discounted twice."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:99
+#: src/Admin/Screens/NewCampaignScreen.php:100
 msgid "Preview changes"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:102
+#: src/Admin/Screens/NewCampaignScreen.php:103
 msgid "Nothing is changed yet. The next screen shows every affected price before you commit."
 msgstr ""
 
 #. translators: %s: date.
-#: src/Admin/Screens/NewCampaignScreen.php:134
+#: src/Admin/Screens/NewCampaignScreen.php:135
 #, php-format
 msgid "Sale %s"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:191
+#: src/Admin/Screens/NewCampaignScreen.php:192
 msgid "1. Which products?"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:195
+#: src/Admin/Screens/NewCampaignScreen.php:196
 msgid "Campaign name"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:199
+#: src/Admin/Screens/NewCampaignScreen.php:200
 msgid "Used in the history list so you can find this campaign later."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:203
+#: src/Admin/Screens/NewCampaignScreen.php:204
 msgid "Scope"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:206
+#: src/Admin/Screens/NewCampaignScreen.php:207
 msgid "Product scope"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:210
+#: src/Admin/Screens/NewCampaignScreen.php:211
 #: src/Domain/Filters.php:157
 msgid "All products"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:215
+#: src/Admin/Screens/NewCampaignScreen.php:216
 msgid "A filtered selection"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:225
+#: src/Admin/Screens/NewCampaignScreen.php:226
 msgid "Specific products"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:229
+#: src/Admin/Screens/NewCampaignScreen.php:230
 msgid "Search for a product…"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:238
+#: src/Admin/Screens/NewCampaignScreen.php:239
 msgid "Leave empty to include everything matching the filters below."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:242
+#: src/Admin/Screens/NewCampaignScreen.php:243
 msgid "Categories"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:248
+#: src/Admin/Screens/NewCampaignScreen.php:249
 msgid "Include child categories"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:252
+#: src/Admin/Screens/NewCampaignScreen.php:253
 msgid "When several categories are selected:"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:254
+#: src/Admin/Screens/NewCampaignScreen.php:255
 msgid "Match any of them"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:255
+#: src/Admin/Screens/NewCampaignScreen.php:256
 msgid "Match all of them"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:261
+#: src/Admin/Screens/NewCampaignScreen.php:262
 msgid "Tags"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:265
-#: src/Admin/Screens/NewCampaignScreen.php:268
+#: src/Admin/Screens/NewCampaignScreen.php:266
+#: src/Admin/Screens/NewCampaignScreen.php:269
 msgid "Product type"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:269
+#: src/Admin/Screens/NewCampaignScreen.php:270
 msgid "Simple"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:270
+#: src/Admin/Screens/NewCampaignScreen.php:271
 msgid "Variable"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:271
+#: src/Admin/Screens/NewCampaignScreen.php:272
 msgid "Leave both unchecked to include simple and variable products. Grouped, external and subscription products are never modified."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:291
+#: src/Admin/Screens/NewCampaignScreen.php:292
 msgid "2. What should change?"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:295
+#: src/Admin/Screens/NewCampaignScreen.php:296
 msgid "Price to change"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:305
+#: src/Admin/Screens/NewCampaignScreen.php:306
 msgid "Sale price is the usual choice: the regular price stays intact and the storefront shows the struck-through original."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:317
+#: src/Admin/Screens/NewCampaignScreen.php:318
 msgid "Amount"
 msgstr ""
 
 #. translators: %s: currency symbol.
-#: src/Admin/Screens/NewCampaignScreen.php:325
+#: src/Admin/Screens/NewCampaignScreen.php:326
 #, php-format
 msgid "Percentages are entered as plain numbers (20 means 20%%). Fixed amounts are in %s."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:333
+#: src/Admin/Screens/NewCampaignScreen.php:334
+msgid "Need to raise prices, set exact prices or clear sale prices?"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:335
+msgid "Those are in Saletide Pro."
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:341
 msgid "Products already on sale"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:343
+#: src/Admin/Screens/NewCampaignScreen.php:351
 msgid "Existing sale prices are always recorded in the rollback snapshot before they are replaced."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:360
+#: src/Admin/Screens/NewCampaignScreen.php:368
 msgid "3. Rounding"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:364
+#: src/Admin/Screens/NewCampaignScreen.php:372
 msgid "Rounding rule"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:389
-msgid "How this works"
+#: src/Admin/Screens/NewCampaignScreen.php:385
+msgid "Endings such as .95, .90 or .49, and rounding up or down:"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:392
-msgid "You describe the change here."
-msgstr ""
-
-#: src/Admin/Screens/NewCampaignScreen.php:393
-msgid "Preview shows every affected product and variation with its old and new price."
-msgstr ""
-
-#: src/Admin/Screens/NewCampaignScreen.php:394
-msgid "You can exclude individual products or variations."
-msgstr ""
-
-#: src/Admin/Screens/NewCampaignScreen.php:395
-msgid "Apply saves a full snapshot, then writes the prices in the background."
-msgstr ""
-
-#: src/Admin/Screens/NewCampaignScreen.php:396
-msgid "History lets you roll everything back to the exact original prices."
-msgstr ""
-
-#: src/Admin/Screens/NewCampaignScreen.php:399
-msgid "Existing orders are never touched. Variable products are priced per variation, not on the parent."
+#: src/Admin/Screens/NewCampaignScreen.php:386
+msgid "Saletide Pro."
 msgstr ""
 
 #: src/Admin/Screens/NewCampaignScreen.php:404
-msgid "Saletide Pro"
+msgid "How this works"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:406
-msgid "Schedule sales to start and end on their own, raise prices or set exact ones, give individual products and variations their own discount, use every rounding rule, filter by stock, price, SKU and sale status, and export any campaign to CSV."
+#: src/Admin/Screens/NewCampaignScreen.php:407
+msgid "You describe the change here."
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:408
+msgid "Preview shows every affected product and variation with its old and new price."
 msgstr ""
 
 #: src/Admin/Screens/NewCampaignScreen.php:409
-msgid "See Saletide Pro"
+msgid "You can exclude individual products or variations."
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:410
+msgid "Apply saves a full snapshot, then writes the prices in the background."
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:411
+msgid "History lets you roll everything back to the exact original prices."
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:414
+msgid "Existing orders are never touched. Variable products are priced per variation, not on the parent."
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:420
+msgid "Free and Pro"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:422
+msgid "This free version does everything above, with no limits on products or campaigns. Saletide Pro adds:"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:424
+msgid "Sales that start and end on their own"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:425
+msgid "Price increases, exact prices, clear sale prices"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:426
+msgid "Own discount for single products and variations"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:427
+msgid "Every rounding rule (.95, .90, .49 and more)"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:428
+msgid "Filters by stock, price range, SKU and sale status"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:429
+msgid "Edit a campaign after it has run; CSV export"
 msgstr ""
 
 #: src/Admin/Screens/NewCampaignScreen.php:433
+msgid "Compare Free and Pro"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:436
+msgid "Try Pro free for 14 days"
+msgstr ""
+
+#: src/Admin/Screens/NewCampaignScreen.php:461
 msgid "No product categories found."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:437
+#: src/Admin/Screens/NewCampaignScreen.php:465
 msgid "Choose categories…"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:470
+#: src/Admin/Screens/NewCampaignScreen.php:498
 msgid "No product tags found."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:474
+#: src/Admin/Screens/NewCampaignScreen.php:502
 msgid "Choose tags…"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:517
+#: src/Admin/Screens/NewCampaignScreen.php:545
 msgid "Choose one of the listed price operations."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:524
+#: src/Admin/Screens/NewCampaignScreen.php:552
 msgid "Enter a valid, non-negative amount for the price change."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:536
+#: src/Admin/Screens/NewCampaignScreen.php:564
 msgid "Choose one of the listed rounding rules."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:546
+#: src/Admin/Screens/NewCampaignScreen.php:574
 msgid "The rounding rule is incomplete. A custom ending must be below 1.00 and a custom increment must be greater than zero."
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:579
+#: src/Admin/Screens/NewCampaignScreen.php:607
 msgid "Untitled campaign"
 msgstr ""
 
-#: src/Admin/Screens/NewCampaignScreen.php:602
+#: src/Admin/Screens/NewCampaignScreen.php:630
 msgid "The campaign could not be created. Check that the Saletide database tables exist on the Diagnostics tab."
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:47
+#: src/Admin/Screens/PreviewScreen.php:48
 msgid "No campaign selected. Build a price update first and its preview will appear here."
 msgstr ""
 
 #. translators: %s: campaign status.
-#: src/Admin/Screens/PreviewScreen.php:58
+#: src/Admin/Screens/PreviewScreen.php:59
 #, php-format
 msgid "This campaign has already been applied (status: %s). Open it from Campaigns or History to see its results."
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:62
+#: src/Admin/Screens/PreviewScreen.php:63
 msgid "View campaign"
 msgstr ""
 
-#. translators: %s: campaign name.
-#: src/Admin/Screens/PreviewScreen.php:102
+#: src/Admin/Screens/PreviewScreen.php:103
 #, php-format
 msgid "Editing: %s"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:108
+#: src/Admin/Screens/PreviewScreen.php:109
 msgid "Change settings"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:112
+#: src/Admin/Screens/PreviewScreen.php:113
 msgid "Start over"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:118
+#: src/Admin/Screens/PreviewScreen.php:119
 msgid "Prices of products already in the campaign are shown as they were before it, and each row says what applying this edit does to it. Rolling back later still restores every price to what it was before the campaign."
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:123
-#: src/Admin/Screens/PreviewScreen.php:269
-#: src/Admin/Screens/PreviewScreen.php:348
+#: src/Admin/Screens/PreviewScreen.php:124
+#: src/Admin/Screens/PreviewScreen.php:270
+#: src/Admin/Screens/PreviewScreen.php:358
 msgid "Rule"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:131
+#: src/Admin/Screens/PreviewScreen.php:132
 msgid "Based on"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:143
+#: src/Admin/Screens/PreviewScreen.php:144
 msgid "Sale window"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:147
+#: src/Admin/Screens/PreviewScreen.php:148
 msgid "Immediately, no end date"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:151
+#: src/Admin/Screens/PreviewScreen.php:152
 msgid "Now"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:152
+#: src/Admin/Screens/PreviewScreen.php:153
 msgid "no end"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:171
+#: src/Admin/Screens/PreviewScreen.php:172
 msgid "Summary"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:181
+#: src/Admin/Screens/PreviewScreen.php:182
 msgid "Added"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:182
+#: src/Admin/Screens/PreviewScreen.php:183
 msgid "Price changes"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:183
+#: src/Admin/Screens/PreviewScreen.php:184
 msgid "Taken out, price restored"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:184
+#: src/Admin/Screens/PreviewScreen.php:185
 msgid "No change"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:187
+#: src/Admin/Screens/PreviewScreen.php:188
 msgid "Items affected"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:188
+#: src/Admin/Screens/PreviewScreen.php:189
 msgid "Simple products"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:189
+#: src/Admin/Screens/PreviewScreen.php:190
 msgid "Variations"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:190
+#: src/Admin/Screens/PreviewScreen.php:191
 msgid "Variable products"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:191
+#: src/Admin/Screens/PreviewScreen.php:192
 msgid "Will be changed"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:192
+#: src/Admin/Screens/PreviewScreen.php:193
 msgid "Already on sale"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:195
+#: src/Admin/Screens/PreviewScreen.php:196
 msgid "Errors"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:196
+#: src/Admin/Screens/PreviewScreen.php:197
 msgid "Lowest new price"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:197
+#: src/Admin/Screens/PreviewScreen.php:198
 msgid "Highest new price"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:198
+#: src/Admin/Screens/PreviewScreen.php:199
 msgid "Average effective discount"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:230
+#: src/Admin/Screens/PreviewScreen.php:231
 msgid "Bulk action for selected rows"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:232
+#: src/Admin/Screens/PreviewScreen.php:233
 msgid "Bulk actions"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:233
+#: src/Admin/Screens/PreviewScreen.php:234
 msgid "Other"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:234
+#: src/Admin/Screens/PreviewScreen.php:235
 msgid "Exclude selected"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:235
+#: src/Admin/Screens/PreviewScreen.php:236
 msgid "Clear override (back to campaign default)"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:238
+#: src/Admin/Screens/PreviewScreen.php:239
 msgid "Apply to selected"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:239
+#: src/Admin/Screens/PreviewScreen.php:240
 msgid "Clear all overrides"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:259
+#: src/Admin/Screens/PreviewScreen.php:260
 msgid "Select all rows"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:262
+#: src/Admin/Screens/PreviewScreen.php:263
 msgid "Product"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:264
+#: src/Admin/Screens/PreviewScreen.php:265
 msgid "Regular"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:265
+#: src/Admin/Screens/PreviewScreen.php:266
 msgid "Current sale"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:266
+#: src/Admin/Screens/PreviewScreen.php:267
 msgid "Raw"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:267
+#: src/Admin/Screens/PreviewScreen.php:268
 msgid "New price"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:271
+#: src/Admin/Screens/PreviewScreen.php:272
 msgid "Override"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:276
+#: src/Admin/Screens/PreviewScreen.php:277
 msgid "Loading preview…"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:299
+#: src/Admin/Screens/PreviewScreen.php:300
 msgid "Action Scheduler is not available. Saletide will not run a bulk price change without a working background queue - check the Diagnostics tab."
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:307
+#: src/Admin/Screens/PreviewScreen.php:308
 msgid "Apply these changes?"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:309
+#: src/Admin/Screens/PreviewScreen.php:310
 msgid "Only the differences are written: added products get their new price, changed prices are rewritten, and products taken out get back the price they had before the campaign. A product whose price was edited by hand since the campaign ran is left alone."
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:312
+#: src/Admin/Screens/PreviewScreen.php:313
 msgid "Ready to apply?"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:314
+#: src/Admin/Screens/PreviewScreen.php:315
 msgid "Every current price is snapshotted before anything changes, so this campaign can be rolled back exactly. Work happens in the background - you do not need to keep this tab open."
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:327
+#: src/Admin/Screens/PreviewScreen.php:322
+msgid "Want the sale to start and end by itself?"
+msgstr ""
+
+#: src/Admin/Screens/PreviewScreen.php:323
+msgid "Scheduling is in Saletide Pro."
+msgstr ""
+
+#: src/Admin/Screens/PreviewScreen.php:337
 msgid "Apply changes"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:328
+#: src/Admin/Screens/PreviewScreen.php:338
 msgid "Apply campaign"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:344
+#: src/Admin/Screens/PreviewScreen.php:354
 msgid "Override this item"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:350
+#: src/Admin/Screens/PreviewScreen.php:360
 msgid "Inherit the campaign rule"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:351
+#: src/Admin/Screens/PreviewScreen.php:361
 msgid "Exclude from this campaign"
 msgstr ""
 
-#: src/Admin/Screens/PreviewScreen.php:359
+#: src/Admin/Screens/PreviewScreen.php:369
 msgid "Save override"
 msgstr ""
 
@@ -1310,6 +1366,26 @@ msgid "%d other callback runs when a product is saved. This is normal, but it is
 msgid_plural "%d other callbacks run when a product is saved. This is normal, but it is the first thing to check if prices do not come out as previewed."
 msgstr[0] ""
 msgstr[1] ""
+
+#. translators: 1: link to Saletide Pro, 2: link to the free trial.
+#: src/Admin/Upsell.php:72
+#, php-format
+msgid "Next time, %1$s can start and end a sale on its own, round to .95 or .49, and edit a campaign after it has run. You can also %2$s."
+msgstr ""
+
+#: src/Admin/Upsell.php:74
+msgid "try Pro free for 14 days"
+msgstr ""
+
+#. translators: %s: link to the WordPress.org review form.
+#: src/Admin/Upsell.php:91
+#, php-format
+msgid "Did Saletide save you time? A short %s on WordPress.org helps other store owners find it."
+msgstr ""
+
+#: src/Admin/Upsell.php:92
+msgid "review"
+msgstr ""
 
 #: src/Campaigns/ApplyService.php:131
 msgid "This preview is out of date. Refresh the preview and try again."

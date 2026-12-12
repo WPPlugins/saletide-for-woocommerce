@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace Saletide\Admin\Screens;
 
 use Saletide\Admin\Menu;
+use Saletide\Admin\Upsell;
 use Saletide\Domain\Campaign;
 use Saletide\Domain\PriceOperation;
 use Saletide\Edition;
@@ -98,8 +99,11 @@ final class PreviewScreen extends AbstractScreen {
 					<?php
 					echo esc_html(
 						$campaign->isEdit()
-							/* translators: %s: campaign name. */
-							? sprintf( __( 'Editing: %s', 'saletide-for-woocommerce' ), $campaign->name() )
+							? sprintf(
+								/* translators: %s: campaign name. */
+								__( 'Editing: %s', 'saletide-for-woocommerce' ),
+								$campaign->name()
+							)
 							: $campaign->name()
 					);
 					?>
@@ -314,6 +318,15 @@ final class PreviewScreen extends AbstractScreen {
 						<?php esc_html_e( 'Every current price is snapshotted before anything changes, so this campaign can be rolled back exactly. Work happens in the background - you do not need to keep this tab open.', 'saletide-for-woocommerce' ); ?>
 					</p>
 				<?php endif; ?>
+				<?php
+				if ( ! $campaign->isEdit() ) {
+					Upsell::hint(
+						'preview-schedule',
+						__( 'Want the sale to start and end by itself?', 'saletide-for-woocommerce' ),
+						__( 'Scheduling is in Saletide Pro.', 'saletide-for-woocommerce' )
+					);
+				}
+				?>
 				<p class="saletide-apply-bar__errors" role="alert"></p>
 			</div>
 			<div class="saletide-apply-bar__action">
