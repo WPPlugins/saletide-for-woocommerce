@@ -12,6 +12,7 @@ namespace Saletide\Campaigns;
 use Saletide\Database\Schema;
 use Saletide\Domain\Campaign;
 use Saletide\Domain\CampaignConfig;
+use Saletide\Frontend\Countdown;
 use Saletide\Support\Dates;
 
 defined( 'ABSPATH' ) || exit;
@@ -69,7 +70,13 @@ final class CampaignRepository {
 		$data['updated_at'] = Dates::nowUtc();
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
-		return false !== $wpdb->update( Schema::campaigns(), $data, array( 'id' => $id ) );
+		$updated = false !== $wpdb->update( Schema::campaigns(), $data, array( 'id' => $id ) );
+
+		if ( array_key_exists( 'end_at', $data ) || array_key_exists( 'start_at', $data ) || array_key_exists( 'status', $data ) ) {
+			Countdown::flushCache();
+		}
+
+		return $updated;
 	}
 
 	/**
@@ -120,7 +127,14 @@ final class CampaignRepository {
 		$wpdb->query( $wpdb->prepare( $sql, ...$values ) );
 		// phpcs:enable
 
-		return $wpdb->rows_affected > 0;
+		$won = $wpdb->rows_affected > 0;
+
+		if ( $won ) {
+			// The storefront countdown caches the soonest campaign end.
+			Countdown::flushCache();
+		}
+
+		return $won;
 	}
 
 	/**

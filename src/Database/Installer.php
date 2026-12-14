@@ -122,6 +122,8 @@ final class Installer {
 		}
 
 		delete_option( Settings::OPTION );
+		delete_option( \Saletide\Frontend\Countdown::OPTION );
+		delete_transient( \Saletide\Frontend\Countdown::END_CACHE );
 		delete_option( Schema::VERSION_OPTION );
 	}
 

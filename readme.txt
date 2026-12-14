@@ -1,10 +1,10 @@
 === Saletide for WooCommerce ===
 Contributors: nugget11
-Tags: woocommerce, sale price, bulk edit, bulk discount, rollback
+Tags: woocommerce, sale price, bulk discount, countdown timer, rollback
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,15 @@ Use it for Black Friday, seasonal sales, clearance, or any time you need "20% of
 4. Preview. Every affected product and variation is listed with its current price, its new price and the effective discount, along with totals, warnings and anything that will be skipped. Exclude any row you do not want touched.
 5. Apply. Saletide snapshots every current price, then writes the new ones in the background, so a large catalogue neither times out nor needs the browser tab left open.
 6. Roll back at any time from History. Each item returns to the exact price it had before, and items that someone edited by hand since the campaign ran are flagged instead of being silently overwritten.
+
+**Sale countdown bar and product badge (new in 1.8)**
+
+Urgency sells. Saletide can show shoppers how long the sale has left:
+
+* A slim countdown bar at the top of every page ("Sale ends in 2d 04h 12m 09s"), with your own text and an optional link to the sale. It follows the end of the running Saletide campaign automatically, falls back to the soonest product sale end date, or counts down to a fixed date and time you choose.
+* A "Sale ends in ..." badge under the price on product pages whose sale has an end date, including variable products.
+* Works with classic themes and block themes. The bar can be dismissed, hides itself when the time is up, and is readable by screen readers.
+* Lightweight: one tiny script with no dependencies, loaded only on pages that have something to count down. Off until you switch it on under WooCommerce > Saletide > Settings.
 
 **Built to be safe on a live store**
 
@@ -53,6 +62,7 @@ The free plugin is complete for "X% or X off, with a preview and a rollback", wi
 * More ways to treat products already on sale: build on the current sale price, or keep whichever price is lower or higher.
 * Filters by stock status, sale status, price range, product name, SKU and product ID.
 * Edit a campaign after it has run: change its products, discount, rounding or dates, preview exactly what changes, and apply only the differences. Products taken out get back the price they had before.
+* Countdown bar in your brand colours, at the top of the page or fixed to the bottom of the window.
 * Adjustable safety limits and history retention.
 * CSV export of any campaign.
 
@@ -92,6 +102,10 @@ Yes. Each variation is priced and shown in the preview on its own, and the paren
 
 Scheduled start and end dates are part of Saletide Pro. With the free version you apply the campaign when you want the sale to begin, and roll it back when it should end.
 
+= Can I show a countdown timer for my sale? =
+
+Yes, since version 1.8. Turn on the countdown bar and/or the product page badge under WooCommerce > Saletide > Settings > Sale countdown. The bar can follow the end of your Saletide campaign automatically or count down to a fixed date and time. The badge appears on products whose sale has an end date. Custom bar colours and a bottom position are part of Saletide Pro.
+
 = Does it work with HPOS and the product block editor? =
 
 Yes. Saletide never reads or writes order data, and it declares compatibility with both.
@@ -121,10 +135,19 @@ Yes. Pro contains everything in the free plugin and uses the same campaigns, his
 
 == Upgrade Notice ==
 
+= 1.8.0 =
+New: an optional sale countdown bar and product page "Sale ends in" badge. Off by default; switch it on in Settings. No database changes.
+
 = 1.7.1 =
 Adds a clearer Free vs Pro comparison inside the plugin, a free-trial link, and a refreshed readme. Tested with WordPress 7.2 and WooCommerce 11.3. No database changes.
 
 == Changelog ==
+
+= 1.8.0 =
+* New: sale countdown bar. A slim, dismissible bar at the top of every page shows the time left in the sale. It follows the running Saletide campaign's end date automatically (or the soonest product sale end date), or counts down to a fixed date and time. Custom text and an optional link.
+* New: "Sale ends in ..." badge under the price on product pages whose sale has an end date, for simple and variable products.
+* Both work with classic and block themes, are off until switched on under Settings > Sale countdown, and load one small dependency-free script only on pages that show a countdown.
+* Pro: countdown bar colours and a bottom-of-window position.
 
 = 1.7.1 =
 * New: a plain "Free and Pro" comparison on the New Price Update screen, with a link to the 14-day free trial.

@@ -11,11 +11,14 @@ namespace Saletide\Admin\Screens;
 
 use Saletide\Admin\Menu;
 use Saletide\Admin\Notices;
+use Saletide\Admin\Upsell;
 use Saletide\Compatibility\WpmlAdapter;
 use Saletide\Domain\CampaignConfig;
 use Saletide\Domain\RoundingRule;
 use Saletide\Edition;
+use Saletide\Frontend\Countdown;
 use Saletide\Pricing\RoundingService;
+use Saletide\Support\Dates;
 use Saletide\Support\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -33,7 +36,8 @@ final class SettingsScreen extends AbstractScreen {
 	 * Render the form.
 	 */
 	public function render(): void {
-		$settings = Settings::all();
+		$settings  = Settings::all();
+		$countdown = Countdown::settings();
 
 		?>
 		<form method="post" action="<?php echo esc_url( Menu::url( Menu::TAB_SETTINGS ) ); ?>">
@@ -81,6 +85,88 @@ final class SettingsScreen extends AbstractScreen {
 				</tr>
 			</table>
 
+
+
+			<h2 id="saletide-countdown"><?php esc_html_e( 'Sale countdown', 'saletide-for-woocommerce' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Show shoppers how long the sale has left. Nothing appears on the storefront until you switch it on, and nothing is loaded on pages without a running sale.', 'saletide-for-woocommerce' ); ?></p>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Countdown bar', 'saletide-for-woocommerce' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="countdown_bar_enabled" value="yes"
+								<?php checked( $countdown['bar_enabled'], 'yes' ); ?>>
+							<?php esc_html_e( 'Show a countdown bar at the top of every page while a sale is running', 'saletide-for-woocommerce' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Count down to', 'saletide-for-woocommerce' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Count down to', 'saletide-for-woocommerce' ); ?></legend>
+							<label>
+								<input type="radio" name="countdown_bar_source" value="auto" <?php checked( $countdown['bar_source'], 'auto' ); ?>>
+								<?php esc_html_e( 'Automatic: the end of the running Saletide campaign, or else the soonest product sale end date', 'saletide-for-woocommerce' ); ?>
+							</label><br>
+							<label>
+								<input type="radio" name="countdown_bar_source" value="fixed" <?php checked( $countdown['bar_source'], 'fixed' ); ?>>
+								<?php esc_html_e( 'A fixed date and time:', 'saletide-for-woocommerce' ); ?>
+							</label>
+							<input type="datetime-local" id="countdown_bar_end" name="countdown_bar_end"
+								aria-label="<?php esc_attr_e( 'Countdown end date and time', 'saletide-for-woocommerce' ); ?>"
+								value="<?php echo esc_attr( Dates::toLocalInput( '' !== $countdown['bar_end'] ? $countdown['bar_end'] : null ) ); ?>">
+							<span class="description"><?php echo esc_html( Dates::timezoneLabel() ); ?></span>
+						</fieldset>
+						<p class="description"><?php esc_html_e( 'The bar hides itself when the time is up. With the automatic option it only shows while a sale with an end date is running.', 'saletide-for-woocommerce' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="countdown_bar_message"><?php esc_html_e( 'Bar text', 'saletide-for-woocommerce' ); ?></label></th>
+					<td>
+						<input type="text" id="countdown_bar_message" name="countdown_bar_message" class="regular-text" maxlength="120"
+							placeholder="<?php esc_attr_e( 'Sale ends in', 'saletide-for-woocommerce' ); ?>"
+							value="<?php echo esc_attr( $countdown['bar_message'] ); ?>">
+						<p class="description"><?php esc_html_e( 'Shown before the time left, e.g. "Black Friday: 30% off everything, ends in".', 'saletide-for-woocommerce' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="countdown_bar_link_url"><?php esc_html_e( 'Bar link (optional)', 'saletide-for-woocommerce' ); ?></label></th>
+					<td>
+						<input type="url" id="countdown_bar_link_url" name="countdown_bar_link_url" class="regular-text"
+							placeholder="https://"
+							value="<?php echo esc_attr( $countdown['bar_link_url'] ); ?>">
+						<input type="text" id="countdown_bar_link_text" name="countdown_bar_link_text" maxlength="40"
+							aria-label="<?php esc_attr_e( 'Link text', 'saletide-for-woocommerce' ); ?>"
+							placeholder="<?php esc_attr_e( 'Shop the sale', 'saletide-for-woocommerce' ); ?>"
+							value="<?php echo esc_attr( $countdown['bar_link_text'] ); ?>">
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Product page badge', 'saletide-for-woocommerce' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="countdown_badge_enabled" value="yes"
+								<?php checked( $countdown['badge_enabled'], 'yes' ); ?>>
+							<?php esc_html_e( 'Show the time left under the price when a product\'s sale has an end date', 'saletide-for-woocommerce' ); ?>
+						</label>
+						<p>
+							<label for="countdown_badge_message" class="screen-reader-text"><?php esc_html_e( 'Badge text', 'saletide-for-woocommerce' ); ?></label>
+							<input type="text" id="countdown_badge_message" name="countdown_badge_message" class="regular-text" maxlength="80"
+								placeholder="<?php esc_attr_e( 'Sale ends in', 'saletide-for-woocommerce' ); ?>"
+								value="<?php echo esc_attr( $countdown['badge_message'] ); ?>">
+						</p>
+						<p class="description"><?php esc_html_e( 'Works with classic and block themes. Sale end dates come from Saletide Pro scheduling or from the sale schedule on the product itself.', 'saletide-for-woocommerce' ); ?></p>
+						<?php
+						Upsell::hint(
+							'countdown',
+							__( 'Want the sale to end on its own and the bar in your brand colours?', 'saletide-for-woocommerce' ),
+							__( 'Scheduling and countdown styling are in Saletide Pro.', 'saletide-for-woocommerce' )
+						);
+						?>
+					</td>
+				</tr>
+			</table>
 
 			<h2><?php esc_html_e( 'Execution', 'saletide-for-woocommerce' ); ?></h2>
 			<table class="form-table" role="presentation">
@@ -185,9 +271,26 @@ final class SettingsScreen extends AbstractScreen {
 
 		// Settings::update() merges over what is stored, so a key left out
 		// here keeps its current value.
+
+		$source    = $key( 'countdown_bar_source', array( 'auto', 'fixed' ), 'auto' );
+		$countdown = array(
+			'bar_enabled'   => isset( $_POST['countdown_bar_enabled'] ) ? 'yes' : 'no',
+			'bar_source'    => $source,
+			'bar_end'       => (string) Dates::localToUtc( $text( 'countdown_bar_end' ) ),
+			'bar_message'   => mb_substr( $text( 'countdown_bar_message' ), 0, 120 ),
+			'bar_link_url'  => isset( $_POST['countdown_bar_link_url'] ) ? esc_url_raw( wp_unslash( $_POST['countdown_bar_link_url'] ), array( 'http', 'https' ) ) : '',
+			'bar_link_text' => mb_substr( $text( 'countdown_bar_link_text' ), 0, 40 ),
+			'badge_enabled' => isset( $_POST['countdown_badge_enabled'] ) ? 'yes' : 'no',
+			'badge_message' => mb_substr( $text( 'countdown_badge_message' ), 0, 80 ),
+		);
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		Settings::update( $values );
+		Countdown::update( $countdown );
+
+		if ( 'yes' === $countdown['bar_enabled'] && 'fixed' === $source && ! Dates::isFuture( '' !== $countdown['bar_end'] ? $countdown['bar_end'] : null ) ) {
+			Notices::queue( 'warning', __( 'The countdown bar is on, but its fixed end time is empty or in the past, so it is not shown.', 'saletide-for-woocommerce' ) );
+		}
 
 		Notices::queue( 'success', __( 'Settings saved.', 'saletide-for-woocommerce' ) );
 

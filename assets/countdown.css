@@ -1,0 +1,73 @@
+/* Saletide sale countdown. */
+.saletide-cd--bar {
+	--saletide-cd-bg: #1d2327;
+	--saletide-cd-fg: #fff;
+	position: relative;
+	z-index: 9990;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 48px;
+	background: var(--saletide-cd-bg);
+	color: var(--saletide-cd-fg);
+	font-size: 15px;
+	line-height: 1.4;
+	text-align: center;
+}
+.saletide-cd--bottom {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+}
+.saletide-cd--bar .saletide-cd__inner {
+	margin: 0;
+	color: inherit;
+}
+.saletide-cd--bar .saletide-cd__link {
+	margin-left: .5em;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+}
+.saletide-cd__time {
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.saletide-cd__close {
+	position: absolute;
+	top: 50%;
+	right: 8px;
+	margin: 0;
+	padding: 4px 10px;
+	transform: translateY(-50%);
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+.saletide-cd--bar .saletide-cd__link:focus-visible,
+.saletide-cd__close:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+.saletide-cd--badge {
+	display: inline-block;
+	margin: 0 0 1em;
+	padding: 6px 12px;
+	border-radius: 4px;
+	background: #fcf0f1;
+	color: #8a2424;
+	font-size: .95em;
+	font-weight: 600;
+}
+.saletide-cd__sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}

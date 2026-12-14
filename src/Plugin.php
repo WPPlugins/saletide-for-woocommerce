@@ -22,6 +22,7 @@ use Saletide\Compatibility\MulticurrencyAdapter;
 use Saletide\Compatibility\WcmlAdapter;
 use Saletide\Compatibility\WpmlAdapter;
 use Saletide\Database\Installer;
+use Saletide\Frontend\Countdown;
 use Saletide\Http\AjaxController;
 use Saletide\Pricing\Calculator;
 use Saletide\Pricing\Resolver;
@@ -46,9 +47,10 @@ defined( 'ABSPATH' ) || exit;
  * container library is a plugin that will eventually conflict with another
  * plugin's copy of it.
  *
- * Nothing here hooks into the storefront. The plugin registers admin screens,
- * admin-ajax endpoints and Action Scheduler callbacks - and that is the complete
- * list. A front-end page load runs none of this code.
+ * The plugin registers admin screens, admin-ajax endpoints and Action Scheduler
+ * callbacks. The only storefront code is the optional sale countdown
+ * ({@see Countdown}), which hooks in only when it is switched on in Settings
+ * and loads its small script only on pages that have something to count down.
  */
 final class Plugin {
 
@@ -131,6 +133,8 @@ final class Plugin {
 			$this->menu()->register();
 			$this->assets()->register();
 			$this->ajax()->register();
+		} else {
+			$this->countdown()->register();
 		}
 	}
 
@@ -411,6 +415,10 @@ final class Plugin {
 		);
 	}
 
+
+	public function countdown(): Countdown {
+		return $this->service( 'countdown', static fn() => new Countdown() );
+	}
 
 	public function menu(): Menu {
 		return $this->service( 'menu', fn() => new Menu( $this ) );
