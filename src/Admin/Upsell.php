@@ -54,6 +54,56 @@ final class Upsell {
 	}
 
 	/**
+	 * Subtle inline Pro badge + 14-day no-card free trial link for preview controls.
+	 */
+	public static function proBadge(): void {
+		if ( ! self::enabled() ) {
+			return;
+		}
+
+		printf(
+			'<span class="saletide-pro-inline"><span class="saletide-pro-badge">%1$s</span> &mdash; <a class="saletide-pro-trial-link" href="%2$s" target="_blank" rel="noopener noreferrer">%3$s</a></span>',
+			esc_html__( 'Pro', 'saletide-for-woocommerce' ),
+			esc_url( Edition::trialUrl() ),
+			esc_html__( 'Start 14-day free trial (no card)', 'saletide-for-woocommerce' )
+		);
+	}
+
+	/**
+	 * Tasteful, dismissible WordPress.org review prompt shown inside Saletide's
+	 * own screens after at least one campaign or rollback has completed.
+	 *
+	 * @param string $tab Current Saletide tab slug for redirect after dismiss.
+	 */
+	public static function reviewPrompt( string $tab ): void {
+		$dismissUrl = wp_nonce_url(
+			Menu::url(
+				$tab,
+				array(
+					'saletide_action' => 'dismiss_review',
+				)
+			),
+			'saletide_dismiss_review'
+		);
+
+		?>
+		<div class="saletide-review-prompt" role="region" aria-label="<?php esc_attr_e( 'Leave a review', 'saletide-for-woocommerce' ); ?>">
+			<p class="saletide-review-prompt__text">
+				<?php esc_html_e( 'Saved time with Saletide? An honest review on WordPress.org helps other WooCommerce store owners find it.', 'saletide-for-woocommerce' ); ?>
+			</p>
+			<div class="saletide-review-prompt__actions">
+				<a class="button button-secondary button-small" href="<?php echo esc_url( Edition::REVIEW_URL ); ?>" target="_blank" rel="noopener noreferrer">
+					<?php esc_html_e( 'Leave a review', 'saletide-for-woocommerce' ); ?>
+				</a>
+				<a class="saletide-review-prompt__dismiss" href="<?php echo esc_url( $dismissUrl ); ?>">
+					<?php esc_html_e( 'Dismiss', 'saletide-for-woocommerce' ); ?>
+				</a>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Note shown on a finished campaign: what was done, what Pro adds, and a
 	 * single polite ask for a review. Shown only once the work has succeeded.
 	 */

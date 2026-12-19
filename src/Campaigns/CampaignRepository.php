@@ -278,6 +278,48 @@ final class CampaignRepository {
 	 * A single indexed EXISTS check - cheap enough to call from an Action
 	 * Scheduler filter callback, which is the only place this is used.
 	 */
+	/**
+	 * Whether any campaign has ever been created.
+	 */
+	public function hasAnyCampaign(): bool {
+		global $wpdb;
+
+		$table = Schema::campaigns();
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$found = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT 1 FROM {$table} WHERE kind = %s LIMIT 1",
+				Campaign::KIND_CAMPAIGN
+			)
+		);
+		// phpcs:enable
+
+		return null !== $found;
+	}
+
+	/**
+	 * Whether at least one campaign or rollback has completed.
+	 */
+	public function hasCompletedWork(): bool {
+		global $wpdb;
+
+		$table = Schema::campaigns();
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$found = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT 1 FROM {$table} WHERE status IN (%s, %s, %s) LIMIT 1",
+				Campaign::STATUS_COMPLETED,
+				Campaign::STATUS_PARTIALLY_FAILED,
+				Campaign::STATUS_ROLLED_BACK
+			)
+		);
+		// phpcs:enable
+
+		return null !== $found;
+	}
+
 	public function hasActive(): bool {
 		global $wpdb;
 

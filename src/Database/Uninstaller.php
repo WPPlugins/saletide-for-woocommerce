@@ -45,6 +45,9 @@ final class Uninstaller {
 
 		Installer::dropEverything();
 
+		delete_metadata( 'user', 0, 'saletide_quickstart_dismissed', '', true );
+		delete_metadata( 'user', 0, 'saletide_review_dismissed', '', true );
+
 		// Per-user notice transients.
 		global $wpdb;
 

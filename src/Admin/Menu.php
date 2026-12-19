@@ -82,14 +82,16 @@ final class Menu {
 	 * @return string[]
 	 */
 	public function actionLinks( array $links ): array {
-		$url = add_query_arg( array( 'page' => self::SLUG ), admin_url( 'admin.php' ) );
-
-		array_unshift(
-			$links,
-			'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Price campaigns', 'saletide-for-woocommerce' ) . '</a>'
+		$custom = array(
+			'<a href="' . esc_url( self::url( self::TAB_NEW ) ) . '">' . esc_html__( 'Price campaigns', 'saletide-for-woocommerce' ) . '</a>',
+			'<a href="' . esc_url( self::url( self::TAB_SETTINGS ) ) . '">' . esc_html__( 'Settings', 'saletide-for-woocommerce' ) . '</a>',
 		);
 
-		return $links;
+		if ( Upsell::enabled() ) {
+			$custom[] = '<a href="' . esc_url( \Saletide\Edition::trialUrl() ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Pro Trial', 'saletide-for-woocommerce' ) . '</a>';
+		}
+
+		return array_merge( $custom, $links );
 	}
 
 	/**
@@ -171,6 +173,10 @@ final class Menu {
 
 		$this->renderTabs( $tab );
 		Notices::render();
+
+		if ( '1' !== (string) get_user_meta( get_current_user_id(), 'saletide_review_dismissed', true ) && $this->plugin->campaigns()->hasCompletedWork() ) {
+			Upsell::reviewPrompt( $tab );
+		}
 
 		// A campaign id turns Campaigns and History into their detail view.
 		if ( $campaignId > 0 && in_array( $tab, array( self::TAB_CAMPAIGNS, self::TAB_HISTORY ), true ) ) {
@@ -264,6 +270,18 @@ final class Menu {
 			case 'delete_campaign':
 				check_admin_referer( 'saletide_delete_campaign' );
 				$this->handleDelete();
+				break;
+
+			case 'dismiss_quickstart':
+				check_admin_referer( 'saletide_dismiss_quickstart' );
+				update_user_meta( get_current_user_id(), 'saletide_quickstart_dismissed', '1' );
+				$this->redirect( self::TAB_NEW );
+				break;
+
+			case 'dismiss_review':
+				check_admin_referer( 'saletide_dismiss_review' );
+				update_user_meta( get_current_user_id(), 'saletide_review_dismissed', '1' );
+				$this->redirect( $this->currentTab() );
 				break;
 
 		}

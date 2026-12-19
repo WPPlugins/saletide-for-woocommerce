@@ -74,6 +74,13 @@ final class NewCampaignScreen extends AbstractScreen {
 			);
 		}
 
+		if ( ! $campaign instanceof Campaign
+			&& '1' !== (string) get_user_meta( get_current_user_id(), 'saletide_quickstart_dismissed', true )
+			&& ! $this->plugin->campaigns()->hasAnyCampaign()
+		) {
+			$this->renderQuickStartCard();
+		}
+
 		?>
 		<form method="post" action="<?php echo esc_url( Menu::url( Menu::TAB_NEW ) ); ?>" class="saletide-form">
 			<?php wp_nonce_field( 'saletide_create_campaign' ); ?>
@@ -88,6 +95,9 @@ final class NewCampaignScreen extends AbstractScreen {
 					$this->renderScopePanel( $values );
 					$this->renderOperationPanel( $values, $symbol );
 					$this->renderRoundingPanel( $values );
+					if ( Upsell::enabled() ) {
+						$this->renderSchedulePreviewPanel();
+					}
 					?>
 				</div>
 				<div class="saletide-column saletide-column--side">
@@ -388,12 +398,107 @@ final class NewCampaignScreen extends AbstractScreen {
 							?>
 						</td>
 					</tr>
+					<?php if ( Upsell::enabled() ) : ?>
+						<tr class="saletide-pro-preview">
+							<th scope="row">
+								<?php esc_html_e( 'Smart endings & direction', 'saletide-for-woocommerce' ); ?>
+							</th>
+							<td>
+								<select disabled="disabled" aria-disabled="true">
+									<option><?php esc_html_e( 'End in .99, .95, .90, .49 or custom step', 'saletide-for-woocommerce' ); ?></option>
+								</select>
+								<select disabled="disabled" aria-disabled="true">
+									<option><?php esc_html_e( 'Nearest / Upward / Downward', 'saletide-for-woocommerce' ); ?></option>
+								</select>
+								<p class="description">
+									<?php Upsell::proBadge(); ?>
+								</p>
+							</td>
+						</tr>
+					<?php endif; ?>
 				</table>
 			</div>
 		</div>
 		<?php
 	}
 
+
+	/**
+	 * First-run quick-start checklist shown until the first campaign is created or dismissed.
+	 */
+	private function renderQuickStartCard(): void {
+		$dismissUrl = wp_nonce_url(
+			Menu::url(
+				Menu::TAB_NEW,
+				array(
+					'saletide_action' => 'dismiss_quickstart',
+				)
+			),
+			'saletide_dismiss_quickstart'
+		);
+
+		$countdownUrl = Menu::url( Menu::TAB_SETTINGS ) . '#saletide-countdown';
+
+		?>
+		<div class="saletide-quickstart" role="region" aria-label="<?php esc_attr_e( 'Quick start', 'saletide-for-woocommerce' ); ?>">
+			<div class="saletide-quickstart__header">
+				<h2><?php esc_html_e( 'Quick start: launch your first sale', 'saletide-for-woocommerce' ); ?></h2>
+				<a class="saletide-quickstart__dismiss" href="<?php echo esc_url( $dismissUrl ); ?>">
+					<?php esc_html_e( 'Dismiss', 'saletide-for-woocommerce' ); ?>
+				</a>
+			</div>
+			<ol class="saletide-quickstart__steps">
+				<li>
+					<strong><?php esc_html_e( 'Pick products & set your discount', 'saletide-for-woocommerce' ); ?></strong>
+					<span><?php esc_html_e( 'Choose a category or specific products below and enter a percentage or fixed discount.', 'saletide-for-woocommerce' ); ?></span>
+				</li>
+				<li>
+					<strong><?php esc_html_e( 'Preview & run your first sale', 'saletide-for-woocommerce' ); ?></strong>
+					<span><?php esc_html_e( 'Inspect every affected price before committing, with one-click rollback anytime.', 'saletide-for-woocommerce' ); ?></span>
+				</li>
+				<li>
+					<strong><?php esc_html_e( 'Optional: enable the Sale Countdown Bar', 'saletide-for-woocommerce' ); ?></strong>
+					<span>
+						<?php esc_html_e( 'Show shoppers how long the sale has left.', 'saletide-for-woocommerce' ); ?>
+						<a href="<?php echo esc_url( $countdownUrl ); ?>"><?php esc_html_e( 'Open countdown settings', 'saletide-for-woocommerce' ); ?></a>
+					</span>
+				</li>
+			</ol>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Disabled preview of Pro scheduled start & end dates in the free edition.
+	 */
+	private function renderSchedulePreviewPanel(): void {
+		?>
+		<div class="postbox saletide-panel saletide-pro-preview">
+			<h2 class="hndle">
+				<span><?php esc_html_e( '4. Schedule', 'saletide-for-woocommerce' ); ?></span>
+				<?php Upsell::proBadge(); ?>
+			</h2>
+			<div class="inside">
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="saletide-start-preview"><?php esc_html_e( 'Sale starts', 'saletide-for-woocommerce' ); ?></label></th>
+						<td>
+							<input type="datetime-local" id="saletide-start-preview" disabled="disabled" aria-disabled="true">
+							<p class="description"><?php esc_html_e( 'Start a sale automatically at a future date and time.', 'saletide-for-woocommerce' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="saletide-end-preview"><?php esc_html_e( 'Sale ends', 'saletide-for-woocommerce' ); ?></label></th>
+						<td>
+							<input type="datetime-local" id="saletide-end-preview" disabled="disabled" aria-disabled="true">
+							<p class="description"><?php esc_html_e( 'End the sale automatically and restore regular prices. In the free edition, sales start right away and stay active until you roll them back.', 'saletide-for-woocommerce' ); ?></p>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<?php
+	}
 
 	/**
 	 * The explanatory side panel.

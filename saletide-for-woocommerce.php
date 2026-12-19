@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Saletide for WooCommerce
  * Description:       Bulk sale-price campaigns for WooCommerce: preview every price before committing, .99 rounding, background batch processing, full audit history, one-click rollback and a storefront sale countdown. WPML/WCML aware.
- * Version:           1.8.0
+ * Version:           1.9.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -44,7 +44,7 @@ foreach ( $saletide_active as $saletide_plugin ) {
 }
 unset( $saletide_active, $saletide_plugin );
 
-define( 'SALETIDE_VERSION', '1.8.0' );
+define( 'SALETIDE_VERSION', '1.9.0' );
 define( 'SALETIDE_FILE', __FILE__ );
 define( 'SALETIDE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SALETIDE_URL', plugin_dir_url( __FILE__ ) );

@@ -637,3 +637,134 @@
 	margin: 8px 0 0;
 	color: #50575e;
 }
+
+/* ---------------------------------------------------------------------
+ * Quick-start card, review prompt, and Pro previews (1.9.0)
+ * ------------------------------------------------------------------ */
+
+.saletide-quickstart {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #2271b1;
+	padding: 14px 18px;
+	margin: 0 0 18px;
+}
+
+.saletide-quickstart__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.saletide-quickstart__header h2 {
+	margin: 0;
+	font-size: 15px;
+}
+
+.saletide-quickstart__dismiss,
+.saletide-review-prompt__dismiss {
+	color: #646970;
+	text-decoration: none;
+	font-size: 12px;
+}
+
+.saletide-quickstart__dismiss:hover,
+.saletide-review-prompt__dismiss:hover {
+	color: #1d2327;
+	text-decoration: underline;
+}
+
+.saletide-quickstart__steps {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px 20px;
+	margin: 0;
+	padding-left: 1.3em;
+}
+
+.saletide-quickstart__steps li {
+	margin: 0;
+}
+
+.saletide-quickstart__steps strong {
+	display: block;
+	margin-bottom: 2px;
+	color: #1d2327;
+}
+
+.saletide-quickstart__steps span {
+	color: #50575e;
+	font-size: 13px;
+}
+
+.saletide-review-prompt {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #00a32a;
+	padding: 10px 14px;
+	margin: 0 0 16px;
+}
+
+.saletide-review-prompt__text {
+	margin: 0;
+	color: #1d2327;
+}
+
+.saletide-review-prompt__actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.saletide-pro-preview .hndle {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.saletide-pro-preview input[disabled],
+.saletide-pro-preview select[disabled] {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+.saletide-pro-inline {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 400;
+	color: #50575e;
+}
+
+.saletide-pro-badge {
+	display: inline-block;
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+	background: #f0f6fc;
+	border: 1px solid #2271b1;
+	color: #14477a;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.saletide-pro-trial-link {
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.saletide-pro-trial-link:hover {
+	text-decoration: underline;
+}

@@ -142,6 +142,32 @@ final class SettingsScreen extends AbstractScreen {
 							value="<?php echo esc_attr( $countdown['bar_link_text'] ); ?>">
 					</td>
 				</tr>
+				<?php if ( Upsell::enabled() ) : ?>
+					<tr class="saletide-pro-preview">
+						<th scope="row"><?php esc_html_e( 'Bar style', 'saletide-for-woocommerce' ); ?></th>
+						<td>
+							<label>
+								<?php esc_html_e( 'Background', 'saletide-for-woocommerce' ); ?>
+								<input type="color" value="#1d2327" disabled="disabled" aria-disabled="true">
+							</label>
+							&nbsp;
+							<label>
+								<?php esc_html_e( 'Text', 'saletide-for-woocommerce' ); ?>
+								<input type="color" value="#ffffff" disabled="disabled" aria-disabled="true">
+							</label>
+							&nbsp;
+							<label>
+								<?php esc_html_e( 'Position', 'saletide-for-woocommerce' ); ?>
+								<select disabled="disabled" aria-disabled="true">
+									<option><?php esc_html_e( 'Top of the page / Fixed to bottom', 'saletide-for-woocommerce' ); ?></option>
+								</select>
+							</label>
+							<p class="description">
+								<?php Upsell::proBadge(); ?>
+							</p>
+						</td>
+					</tr>
+				<?php endif; ?>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Product page badge', 'saletide-for-woocommerce' ); ?></th>
 					<td>

@@ -4,7 +4,7 @@ Tags: woocommerce, sale price, bulk discount, countdown timer, rollback
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -135,6 +135,9 @@ Yes. Pro contains everything in the free plugin and uses the same campaigns, his
 
 == Upgrade Notice ==
 
+= 1.9.0 =
+Adds a first-run quick-start checklist, clearer Pro feature previews inside Saletide's screens, a Settings/Pro Trial shortcut on the Plugins page, and a dismissible review prompt after a completed campaign. No database changes.
+
 = 1.8.0 =
 New: an optional sale countdown bar and product page "Sale ends in" badge. Off by default; switch it on in Settings. No database changes.
 
@@ -142,6 +145,12 @@ New: an optional sale countdown bar and product page "Sale ends in" badge. Off b
 Adds a clearer Free vs Pro comparison inside the plugin, a free-trial link, and a refreshed readme. Tested with WordPress 7.2 and WooCommerce 11.3. No database changes.
 
 == Changelog ==
+
+= 1.9.0 =
+* New: first-run quick-start checklist at the top of Saletide's main screen until your first campaign is created (dismissible).
+* New: clearer Pro feature previews inside Saletide's New Price Update and Settings screens (scheduled dates, smart price endings, countdown bar styling) in the free edition.
+* New: Settings and Pro Trial shortcuts on the Plugins screen.
+* New: dismissible WordPress.org review prompt shown inside Saletide's screens after a completed campaign or rollback.
 
 = 1.8.0 =
 * New: sale countdown bar. A slim, dismissible bar at the top of every page shows the time left in the sale. It follows the running Saletide campaign's end date automatically (or the soonest product sale end date), or counts down to a fixed date and time. Custom text and an optional link.
